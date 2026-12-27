@@ -1,0 +1,78 @@
+{
+  "expo": {
+    "name": "CredTrack",
+    "slug": "credtrack",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "CredTrack uses Face ID to unlock the app and keep your business records private."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.credtrack.app",
+      "permissions": [
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "output": "single",
+      "name": "CredTrack",
+      "favicon": "./public/icons/favicon.png"
+    },
+    "scheme": "credtrack",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "color": "#172554"
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "CredTrack uses Face ID to unlock the app and keep your business records private."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "CredTrack uses the camera to scan product barcodes and serial numbers.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CredTrack uses your photos to add your business logo.",
+          "cameraPermission": "CredTrack uses the camera to scan product barcodes and serial numbers.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
