@@ -60,7 +60,8 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
   }
 
   Future<void> _pickDate({required bool validity}) async {
-    final initial = validity ? (_validUntil ?? _date.add(const Duration(days: 30))) : _date;
+    final initial =
+        validity ? (_validUntil ?? _date.add(const Duration(days: 30))) : _date;
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,
@@ -88,9 +89,7 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
     }
     if (_items.any(
       (item) =>
-          item.name.trim().isEmpty ||
-          item.quantity <= 0 ||
-          item.unitPrice <= 0,
+          item.name.trim().isEmpty || item.quantity <= 0 || item.unitPrice <= 0,
     )) {
       _showMessage('Complete each item with a positive quantity and price');
       return;
@@ -104,7 +103,8 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
           quotationId: widget.quotation!.id,
           customerId: _customerId!,
           date: MoneyUtils.isoDate(_date),
-          validUntil: _validUntil == null ? null : MoneyUtils.isoDate(_validUntil!),
+          validUntil:
+              _validUntil == null ? null : MoneyUtils.isoDate(_validUntil!),
           discount: MoneyUtils.parse(_discount.text),
           notes: notes.isEmpty ? null : notes,
           items: _items,
@@ -117,7 +117,8 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
           businessId: businessId,
           customerId: _customerId!,
           date: MoneyUtils.isoDate(_date),
-          validUntil: _validUntil == null ? null : MoneyUtils.isoDate(_validUntil!),
+          validUntil:
+              _validUntil == null ? null : MoneyUtils.isoDate(_validUntil!),
           discount: MoneyUtils.parse(_discount.text),
           notes: notes.isEmpty ? null : notes,
           items: _items,
@@ -132,7 +133,9 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -141,7 +144,9 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
     final subtotal = _items.fold<double>(0, (sum, item) => sum + item.total);
     final total = subtotal - MoneyUtils.parse(_discount.text);
     return Scaffold(
-      appBar: AppBar(title: Text(_isEditing ? 'Edit quotation' : 'New quotation')),
+      appBar: AppBar(
+        title: Text(_isEditing ? 'Edit quotation' : 'New quotation'),
+      ),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -225,11 +230,7 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
                 onPressed:
                     () => setState(
                       () => _items.add(
-                        QuotationItemDraft(
-                          name: '',
-                          quantity: 1,
-                          unitPrice: 0,
-                        ),
+                        QuotationItemDraft(name: '', quantity: 1, unitPrice: 0),
                       ),
                     ),
                 icon: const Icon(Icons.add),
@@ -283,7 +284,9 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
                             color: Colors.white,
                           ),
                         )
-                        : Text(_isEditing ? 'Save changes' : 'Create quotation'),
+                        : Text(
+                          _isEditing ? 'Save changes' : 'Create quotation',
+                        ),
               ),
             ],
           ),
@@ -350,7 +353,8 @@ class _QuotationItemEditor extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: TextFormField(
-                    initialValue: item.unitPrice == 0 ? '' : item.unitPrice.toString(),
+                    initialValue:
+                        item.unitPrice == 0 ? '' : item.unitPrice.toString(),
                     decoration: const InputDecoration(labelText: 'Unit price'),
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,

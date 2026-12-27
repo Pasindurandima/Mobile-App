@@ -21,11 +21,10 @@ final quotationDetailProvider = FutureProvider.family<Quotation?, String>((
   return ref.watch(quotationRepositoryProvider).getQuotation(id);
 });
 
-final quotationCustomersProvider =
-    FutureProvider<List<Map<String, dynamic>>>((ref) async {
-      final businessId = await ref.watch(selectedBusinessProvider.future);
-      if (businessId == null) return [];
-      return ref
-          .watch(quotationRepositoryProvider)
-          .getCustomers(businessId);
-    });
+final quotationCustomersProvider = FutureProvider<List<Map<String, dynamic>>>((
+  ref,
+) async {
+  final businessId = await ref.watch(selectedBusinessProvider.future);
+  if (businessId == null) return [];
+  return ref.watch(quotationRepositoryProvider).getCustomers(businessId);
+});

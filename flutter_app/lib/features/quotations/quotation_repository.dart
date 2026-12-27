@@ -15,9 +15,7 @@ class QuotationRepository {
         .order('quotation_date', ascending: false)
         .order('created_at', ascending: false);
     return (rows as List)
-        .map(
-          (row) => Quotation.fromMap(Map<String, dynamic>.from(row as Map)),
-        )
+        .map((row) => Quotation.fromMap(Map<String, dynamic>.from(row as Map)))
         .toList();
   }
 
@@ -38,15 +36,11 @@ class QuotationRepository {
     final items =
         (itemRows as List)
             .map(
-              (item) => QuotationItem.fromMap(
-                Map<String, dynamic>.from(item as Map),
-              ),
+              (item) =>
+                  QuotationItem.fromMap(Map<String, dynamic>.from(item as Map)),
             )
             .toList();
-    return Quotation.fromMap(
-      Map<String, dynamic>.from(row),
-      items: items,
-    );
+    return Quotation.fromMap(Map<String, dynamic>.from(row), items: items);
   }
 
   Future<List<Map<String, dynamic>>> getCustomers(String businessId) async {
@@ -115,9 +109,6 @@ class QuotationRepository {
   }
 
   Future<void> deleteQuotation(String quotationId) async {
-    await client.rpc(
-      'delete_quotation',
-      params: {'p_quotation': quotationId},
-    );
+    await client.rpc('delete_quotation', params: {'p_quotation': quotationId});
   }
 }

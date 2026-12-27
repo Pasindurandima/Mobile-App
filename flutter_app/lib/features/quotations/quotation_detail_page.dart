@@ -40,9 +40,7 @@ class _QuotationDetailPageState extends ConsumerState<QuotationDetailPage> {
       builder:
           (context) => AlertDialog(
             title: const Text('Delete quotation?'),
-            content: Text(
-              'Delete ${quotation.number}? This cannot be undone.',
-            ),
+            content: Text('Delete ${quotation.number}? This cannot be undone.'),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
@@ -82,7 +80,9 @@ class _QuotationDetailPageState extends ConsumerState<QuotationDetailPage> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -233,11 +233,7 @@ class _Totals extends StatelessWidget {
           _TotalRow(label: 'Subtotal', value: quotation.subtotal),
           _TotalRow(label: 'Discount', value: -quotation.discount),
           const Divider(),
-          _TotalRow(
-            label: 'Total',
-            value: quotation.total,
-            bold: true,
-          ),
+          _TotalRow(label: 'Total', value: quotation.total, bold: true),
         ],
       ),
     );

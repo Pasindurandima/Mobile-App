@@ -18,11 +18,13 @@ class QuotationsPage extends ConsumerWidget {
       backgroundColor: Colors.transparent,
       floatingActionButton: FloatingActionButton.extended(
         onPressed:
-            () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const QuotationFormPage(),
-              ),
-            ).then((_) => ref.invalidate(quotationsProvider)),
+            () => Navigator.of(context)
+                .push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const QuotationFormPage(),
+                  ),
+                )
+                .then((_) => ref.invalidate(quotationsProvider)),
         icon: const Icon(Icons.add),
         label: const Text('New quote'),
       ),
@@ -89,9 +91,7 @@ class _QuotationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        leading: const CircleAvatar(
-          child: Icon(Icons.request_quote_outlined),
-        ),
+        leading: const CircleAvatar(child: Icon(Icons.request_quote_outlined)),
         title: Text(quotation.customerName),
         subtitle: Text(
           '${quotation.number} · ${MoneyUtils.formatDate(quotation.date)}',
