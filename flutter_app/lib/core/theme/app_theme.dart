@@ -31,7 +31,7 @@ class AppTheme {
           const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: Colors.white,
         elevation: 0,
         margin: EdgeInsets.zero,
