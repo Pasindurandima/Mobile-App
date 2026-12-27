@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/auth_page.dart';
 import '../features/business/business_page.dart';
 import '../features/customers/customers_page.dart';
+import '../features/due/due_page.dart';
 import '../features/home/app_shell.dart';
+import '../features/income/income_page.dart';
 import '../features/invoices/invoices_page.dart';
 import '../features/products/products_page.dart';
 import '../features/reports/reports_page.dart';
@@ -64,6 +66,22 @@ final routerProvider = Provider<GoRouter>((ref) {
             (context, state) => const FeatureScaffold(
               title: 'Customers',
               child: CustomersPage(),
+            ),
+      ),
+      GoRoute(
+        path: '/due',
+        builder:
+            (context, state) => const FeatureScaffold(
+              title: 'Payment calendar',
+              child: DuePage(),
+            ),
+      ),
+      GoRoute(
+        path: '/income',
+        builder:
+            (context, state) => const FeatureScaffold(
+              title: 'Money received',
+              child: IncomePage(),
             ),
       ),
       GoRoute(

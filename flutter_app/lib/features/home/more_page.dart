@@ -8,6 +8,8 @@ class MorePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final items = [
+      ('Payment calendar', Icons.calendar_month_outlined, '/due'),
+      ('Money received', Icons.trending_up_outlined, '/income'),
       ('Products', Icons.inventory_2_outlined, '/products'),
       ('Customers', Icons.people_outline, '/customers'),
       ('Customer invoices', Icons.receipt_outlined, '/invoices'),

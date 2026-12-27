@@ -88,14 +88,15 @@ class _QuotationDetailPageState extends ConsumerState<QuotationDetailPage> {
   @override
   Widget build(BuildContext context) {
     final quotation = ref.watch(quotationDetailProvider(widget.quotationId));
+    final currentQuotation = quotation.asData?.value;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Quotation'),
         actions: [
-          if (quotation.valueOrNull?.isEditable ?? false)
+          if (currentQuotation?.isEditable ?? false)
             IconButton(
               tooltip: 'Delete quotation',
-              onPressed: _busy ? null : () => _delete(quotation.valueOrNull!),
+              onPressed: _busy ? null : () => _delete(currentQuotation!),
               icon: const Icon(Icons.delete_outline),
             ),
         ],

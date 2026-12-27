@@ -67,7 +67,8 @@ create policy quotation_items_select on public.quotation_items for select
 
 -- All writes go through these checked functions. In particular, callers cannot
 -- supply totals, cross-business customer ids, or change rows with direct DML.
-revoke all on public.quotations, public.quotation_items from anon, authenticated;
+revoke all on public.quotations, public.quotation_items
+  from public, anon, authenticated;
 grant select on public.quotations, public.quotation_items to authenticated;
 
 create or replace function public.create_quotation(
@@ -113,7 +114,11 @@ begin
   end if;
 
   select round(coalesce(sum(
-    round((x.item->>'quantity')::numeric * (x.item->>'unit_price')::numeric, 2)
+    round(
+      round((x.item->>'quantity')::numeric, 3)
+      * round((x.item->>'unit_price')::numeric, 2),
+      2
+    )
   ), 0), 2)
   into v_subtotal
   from jsonb_array_elements(p_items) as x(item);
@@ -203,7 +208,11 @@ begin
   end if;
 
   select round(coalesce(sum(
-    round((x.item->>'quantity')::numeric * (x.item->>'unit_price')::numeric, 2)
+    round(
+      round((x.item->>'quantity')::numeric, 3)
+      * round((x.item->>'unit_price')::numeric, 2),
+      2
+    )
   ), 0), 2)
   into v_subtotal
   from jsonb_array_elements(p_items) as x(item);

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/money.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../providers/app_providers.dart';
 import 'quotation.dart';
 import 'quotations_providers.dart';
 
@@ -34,6 +35,7 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
     _discount = TextEditingController(
       text: quotation == null ? '0' : quotation.discount.toStringAsFixed(2),
     );
+    _discount.addListener(_refreshTotals);
     _notes = TextEditingController(text: quotation?.notes ?? '');
     _customerId = quotation?.customerId;
     _date = DateTime.tryParse(quotation?.date ?? '') ?? DateTime.now();
@@ -54,9 +56,14 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
 
   @override
   void dispose() {
+    _discount.removeListener(_refreshTotals);
     _discount.dispose();
     _notes.dispose();
     super.dispose();
+  }
+
+  void _refreshTotals() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _pickDate({required bool validity}) async {
@@ -164,7 +171,7 @@ class _QuotationFormPageState extends ConsumerState<QuotationFormPage> {
                     );
                   }
                   return DropdownButtonFormField<String>(
-                    value: _customerId,
+                    initialValue: _customerId,
                     decoration: const InputDecoration(
                       labelText: 'Customer',
                       prefixIcon: Icon(Icons.person_outline),
